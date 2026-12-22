@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Vidora — videos worth watching.">
+  <title>Vidora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">▶</span>vidora</a>
+    <form class="search" id="searchForm"><input id="searchInput" placeholder="Search videos" autocomplete="off"><button aria-label="Search">⌕</button></form>
+    <div class="top-actions"><button class="upload-btn" id="uploadOpen">＋ Create</button><button class="avatar" id="accountBtn">?</button></div>
+  </header>
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <a href="#" class="nav-item active" data-view="home">⌂ <span>Home</span></a>
+      <a href="#" class="nav-item" data-view="explore">✦ <span>Explore</span></a>
+      <a href="#" class="nav-item" data-view="subscriptions">▣ <span>Subscriptions</span></a>
+      <hr>
+      <div class="side-heading">You</div>
+      <a href="#" class="nav-item" data-view="history">◷ <span>History</span></a>
+      <a href="#" class="nav-item" data-view="playlists">▤ <span>Playlists</span></a>
+      <a href="#" class="nav-item" data-view="liked">♡ <span>Liked videos</span></a>
+      <hr>
+      <p class="side-note">Sign in to keep your subscriptions, history and playlists.</p>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="chips" id="chips"><button class="chip selected" data-category="All">All</button><button class="chip" data-category="Gaming">Gaming</button><button class="chip" data-category="Music">Music</button><button class="chip" data-category="Technology">Technology</button><button class="chip" data-category="Education">Education</button><button class="chip" data-category="Entertainment">Entertainment</button></div>
+    <section id="content"><div class="welcome"><span class="brand-mark large">▶</span><h1>Videos worth watching.</h1><p>Your place to watch, share and discover videos.</p><button class="primary" id="welcomeUpload">Upload your first video</button><small>Connect Supabase to load videos and enable accounts.</small></div></section>
+  </main>
+  <dialog id="authDialog" class="modal"><button class="close" data-close>×</button><h2 id="authTitle">Welcome to Vidora</h2><p class="muted">Sign in or create an account to use your library.</p><form id="authForm"><label>Email<input type="email" id="email" required autocomplete="email"></label><label>Password<input type="password" id="password" required minlength="6" autocomplete="current-password"></label><button class="primary" id="authSubmit">Sign in</button></form><button class="text-btn" id="authSwitch">New here? Create an account</button><p class="form-message" id="authMessage"></p></dialog>
+  <dialog id="uploadDialog" class="modal"><button class="close" data-close>×</button><h2>Upload a video</h2><p class="muted">Uploads use your Supabase Storage quota. Keep files small on the free plan.</p><form id="uploadForm"><label>Video title<input id="videoTitle" maxlength="120" required></label><label>Description<textarea id="videoDescription" rows="3" maxlength="3000"></textarea></label><label>Category<select id="videoCategory"><option>Gaming</option><option>Music</option><option>Technology</option><option>Education</option><option>Entertainment</option><option>Other</option></select></label><label>Video file<input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg" required></label><label>Thumbnail (optional)<input type="file" id="thumbnailFile" accept="image/*"></label><button class="primary" type="submit">Publish video</button><p class="form-message" id="uploadMessage"></p></form></dialog>
+  <dialog id="playerDialog" class="player-modal"><button class="close light" data-close>×</button><div id="playerBody"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
