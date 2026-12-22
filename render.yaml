@@ -11,3 +11,27 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+  - type: web
+    name: vidora-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        value: vidora-videos
+      - key: R2_ENDPOINT
+        sync: false
+      - key: SUPABASE_URL
+        value: https://jhywqahyofnjheemnabt.supabase.co
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: https://vidora.onrender.com
